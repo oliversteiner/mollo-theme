@@ -11,6 +11,12 @@ import { versions } from './versions.mjs'
 /** Known differences: name of the picture without folder → reason. */
 const accepted = {}
 
+/**
+ * What counts as different: one pixel that clearly differs, or many that differ a little, like a shadow moved by 1px.
+ * A few pixels at rounded corners differ a little from run to run, also within one version.
+ */
+const limits = [{ threshold: 0.1, pixels: 0 }, { threshold: 0.02, pixels: 50 }]
+
 process.chdir(new URL('..', import.meta.url).pathname)
 
 const test = version => new Promise(done => {
@@ -46,12 +52,16 @@ for (const version of others) {
       continue
     }
     const difference = new PNG({ width: a.width, height: a.height })
-    const pixels = pixelmatch(a.data, b.data, difference.data, a.width, a.height, { threshold: 0.1 })
-    if (!pixels) continue
+    let pixels
+    const exceeded = limits.find(({ threshold, pixels: allowed }) => {
+      pixels = pixelmatch(a.data, b.data, difference.data, a.width, a.height, { threshold })
+      return pixels > allowed
+    })
+    if (!exceeded) continue
     const file = `screenshots/difference-${oldest}-${version}/${picture}`
     mkdirSync(dirname(file), { recursive: true })
     writeFileSync(file, PNG.sync.write(difference))
-    differences.push([picture, `${pixels} pixels, see ${file}`])
+    differences.push([picture, `${pixels} pixels (threshold ${exceeded.threshold}), see ${file}`])
   }
   lines.push('', `## ${oldest} → ${version}`, '', `${pictures.length} pictures compared, ${differences.length} different.`, '')
   for (const [picture, what] of differences) {
