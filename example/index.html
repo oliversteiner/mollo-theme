@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en" class="wa-theme-mollo-app">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mollo Theme «app»</title>
+    <link rel="icon" href="data:," />
+    <script type="module" src="./main.js"></script>
+  </head>
+  <body>
+    <header class="bar">
+      <div class="name">
+        <h1>Mollo Theme «app»</h1>
+        <small id="version"></small>
+      </div>
+      <wa-radio-group id="density" label="Density" orientation="horizontal">
+        <wa-radio appearance="button" value="normal">Normal</wa-radio>
+        <wa-radio appearance="button" value="compact">Compact</wa-radio>
+      </wa-radio-group>
+      <wa-radio-group id="mode" label="Mode" orientation="horizontal">
+        <wa-radio appearance="button" value="light">Light</wa-radio>
+        <wa-radio appearance="button" value="dark">Dark</wa-radio>
+      </wa-radio-group>
+      <wa-radio-group id="accent" label="Accent colour" orientation="horizontal">
+        <wa-radio appearance="button" value="1D4ED8">Blue</wa-radio>
+        <wa-radio appearance="button" value="D7A068">Orange</wa-radio>
+        <wa-radio appearance="button" value="6280AA">Steel</wa-radio>
+        <wa-radio appearance="button" value="564A7E">Violet</wa-radio>
+      </wa-radio-group>
+    </header>
+
+    <main>
+      <section data-shot="in-use">
+        <h2>In use</h2>
+        <div class="panes">
+          <ul class="list" aria-label="Sections">
+            <li><button type="button" aria-pressed="false"><wa-icon name="house"></wa-icon>Start</button></li>
+            <li><button type="button" aria-pressed="false"><wa-icon name="print"></wa-icon>Printers</button></li>
+            <li><button type="button" aria-pressed="true"><wa-icon name="table-cells"></wa-icon>Media</button></li>
+            <li><button type="button" aria-pressed="false"><wa-icon name="box"></wa-icon>Product types</button></li>
+          </ul>
+          <div class="groups">
+            <div>
+              <h3>Label</h3>
+              <div class="group">
+                <div class="setting">
+                  <span aria-hidden="true">Shape</span>
+                  <wa-radio-group aria-label="Shape" value="rectangle" orientation="horizontal">
+                    <wa-radio appearance="button" value="rectangle">Rectangle</wa-radio>
+                    <wa-radio appearance="button" value="round">Round</wa-radio>
+                    <wa-radio appearance="button" value="oval">Oval</wa-radio>
+                  </wa-radio-group>
+                </div>
+                <div class="setting">
+                  <span aria-hidden="true">Width</span>
+                  <wa-number-input value="111.1" step="0.1" min="0"><span slot="label" class="wa-visually-hidden">Width in millimetres</span><span slot="end">mm</span></wa-number-input>
+                </div>
+                <div class="setting">
+                  <span aria-hidden="true">Height</span>
+                  <wa-number-input value="60.8" step="0.1" min="0"><span slot="label" class="wa-visually-hidden">Height in millimetres</span><span slot="end">mm</span></wa-number-input>
+                </div>
+              </div>
+            </div>
+            <div>
+              <h3>Printing</h3>
+              <div class="group">
+                <div class="setting">
+                  <span aria-hidden="true">Serial number</span>
+                  <wa-input class="mollo-code" value="B0-1Il8O-7702"><span slot="label" class="wa-visually-hidden">Serial number</span></wa-input>
+                </div>
+                <div class="setting"><wa-switch checked>Print cutting marks</wa-switch></div>
+              </div>
+            </div>
+            <div class="row">
+              <wa-button variant="brand"><wa-icon slot="start" name="print"></wa-icon>Print</wa-button>
+              <wa-button>Check print</wa-button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section data-shot="button">
+        <h2>Button</h2>
+        <div class="row">
+          <wa-button variant="brand">Main action</wa-button>
+          <wa-button>Action</wa-button>
+          <wa-button variant="danger">Delete</wa-button>
+          <wa-button variant="success">Accept</wa-button>
+          <wa-button variant="warning">Overwrite</wa-button>
+          <wa-button appearance="plain">Cancel</wa-button>
+        </div>
+        <h3>Outlined, filled, plain</h3>
+        <div class="row">
+          <wa-button appearance="outlined" variant="brand">Outlined brand</wa-button>
+          <wa-button appearance="outlined">Outlined</wa-button>
+          <wa-button appearance="outlined" variant="danger">Outlined danger</wa-button>
+          <wa-button appearance="filled" variant="brand">Filled brand</wa-button>
+          <wa-button appearance="filled">Filled</wa-button>
+          <wa-button appearance="filled-outlined" variant="danger">Filled danger</wa-button>
+          <wa-button appearance="plain" variant="brand">Plain brand</wa-button>
+        </div>
+        <h3>With icon, sizes, loading, disabled</h3>
+        <div class="row">
+          <wa-button variant="brand"><wa-icon slot="start" name="plus"></wa-icon>Add medium</wa-button>
+          <wa-button><wa-icon name="trash" label="Remove"></wa-icon></wa-button>
+          <wa-button appearance="plain"><wa-icon name="circle-info" label="About media"></wa-icon></wa-button>
+          <wa-button size="s">Small</wa-button>
+          <wa-button size="l">Large</wa-button>
+          <wa-button variant="brand" loading>Saving</wa-button>
+          <wa-button variant="brand" disabled>Disabled main</wa-button>
+          <wa-button disabled>Disabled</wa-button>
+        </div>
+      </section>
+
+      <section data-shot="radio-group">
+        <h2>Radio group</h2>
+        <div class="fields">
+          <wa-radio-group label="As buttons" value="middle" orientation="horizontal" hint="One raised button in parts">
+            <wa-radio appearance="button" value="top">Top</wa-radio>
+            <wa-radio appearance="button" value="middle">Middle</wa-radio>
+            <wa-radio appearance="button" value="bottom">Bottom</wa-radio>
+          </wa-radio-group>
+          <wa-radio-group label="Whole width" value="insert" orientation="horizontal" style="--mollo-segments-width: 100%">
+            <wa-radio appearance="button" value="insert">Insert</wa-radio>
+            <wa-radio appearance="button" value="layers">Layers</wa-radio>
+          </wa-radio-group>
+          <wa-radio-group label="One part disabled" value="a" orientation="horizontal">
+            <wa-radio appearance="button" value="a">PDF</wa-radio>
+            <wa-radio appearance="button" value="b" disabled>SVG</wa-radio>
+            <wa-radio appearance="button" value="c">PNG</wa-radio>
+          </wa-radio-group>
+          <wa-radio-group label="Stacked" value="a4">
+            <wa-radio appearance="button" value="a4">A4</wa-radio>
+            <wa-radio appearance="button" value="a5">A5</wa-radio>
+            <wa-radio appearance="button" value="roll">Roll</wa-radio>
+          </wa-radio-group>
+          <wa-radio-group label="As circles" value="warn" hint="When a value is too long">
+            <wa-radio value="warn">Warn</wa-radio>
+            <wa-radio value="shrink">Shrink the text until it fits into its frame</wa-radio>
+            <wa-radio value="off" disabled>Do nothing</wa-radio>
+          </wa-radio-group>
+          <wa-radio-group label="With an error" orientation="horizontal" custom-error="Choose a paper" hint="Choose a paper.">
+            <wa-radio value="matt">Matt</wa-radio>
+            <wa-radio value="gloss">Gloss</wa-radio>
+          </wa-radio-group>
+        </div>
+      </section>
+
+      <section data-shot="switch">
+        <h2>Switch</h2>
+        <div class="row">
+          <wa-switch>Off</wa-switch>
+          <wa-switch checked>On</wa-switch>
+          <wa-switch disabled>Off, disabled</wa-switch>
+          <wa-switch checked disabled>On, disabled</wa-switch>
+          <wa-switch checked hint="Only while the pointer is over the label">With a hint</wa-switch>
+        </div>
+      </section>
+
+      <section data-shot="input">
+        <h2>Input</h2>
+        <div class="fields">
+          <wa-input label="Name" value="House blend No. 4"></wa-input>
+          <wa-input label="Number on the package" placeholder="For example L7160" hint="Printed on the front"></wa-input>
+          <wa-input label="Search" type="search" value="Roast" with-clear><wa-icon slot="start" name="magnifying-glass"></wa-icon></wa-input>
+          <wa-input label="With an error" value="100 by 60" custom-error="Enter a number" hint="Enter a number, for example 100."></wa-input>
+          <wa-input label="Read only" value="Set by the printer" readonly></wa-input>
+          <wa-input label="Disabled" value="Not available" disabled></wa-input>
+          <wa-input label="Price" type="number" value="1811.10" without-spin-buttons></wa-input>
+          <wa-input label="Serial number" class="mollo-code" value="B0-1Il8O-7702" hint="Zero with a slash; 1, l and I differ"></wa-input>
+          <wa-input label="The same without the class" value="B0-1Il8O-7702"></wa-input>
+        </div>
+      </section>
+
+      <section data-shot="number-input">
+        <h2>Number input</h2>
+        <div class="fields">
+          <wa-number-input label="Columns" value="2" min="1" max="9"></wa-number-input>
+          <wa-number-input label="Width" value="111.1" step="0.1"><span slot="end">mm</span></wa-number-input>
+          <wa-number-input label="At its minimum" value="0" min="0"></wa-number-input>
+          <wa-number-input label="Different values" placeholder="mixed"></wa-number-input>
+          <wa-number-input label="Without steppers" value="90.4" without-steppers></wa-number-input>
+          <wa-number-input label="With an error" value="400" custom-error="Too wide" hint="The sheet is 210 mm wide."></wa-number-input>
+          <wa-number-input label="Disabled" value="12" disabled></wa-number-input>
+        </div>
+      </section>
+
+      <section data-shot="textarea">
+        <h2>Textarea</h2>
+        <div class="fields">
+          <wa-textarea label="Note" rows="3" value="Roasted on Tuesday. Keep dry and away from light."></wa-textarea>
+          <wa-textarea label="Empty" rows="3" placeholder="What should the printer know?" hint="Printed on the last page"></wa-textarea>
+          <wa-textarea label="With an error" rows="3" custom-error="Too long" value="This text does not fit into its frame." hint="Shorten the text by 12 characters."></wa-textarea>
+          <wa-textarea label="Disabled" rows="3" disabled value="Not available"></wa-textarea>
+        </div>
+      </section>
+
+      <section data-shot="callout">
+        <h2>Callout</h2>
+        <wa-callout variant="brand"><wa-icon slot="icon" name="circle-info"></wa-icon>Two labels are new since the last print.</wa-callout>
+        <wa-callout variant="success"><wa-icon slot="icon" name="circle-check"></wa-icon>All 24 labels fit onto the sheet.</wa-callout>
+        <wa-callout variant="warning"><wa-icon slot="icon" name="triangle-exclamation"></wa-icon>One text is close to the edge.</wa-callout>
+        <wa-callout variant="danger"><wa-icon slot="icon" name="circle-exclamation"></wa-icon>The printer does not answer.</wa-callout>
+        <wa-callout variant="neutral">Nothing is selected.</wa-callout>
+        <h3>Outlined, accent, plain</h3>
+        <wa-callout variant="warning" appearance="outlined"><wa-icon slot="icon" name="triangle-exclamation"></wa-icon>Outlined</wa-callout>
+        <wa-callout variant="brand" appearance="accent"><wa-icon slot="icon" name="circle-info"></wa-icon>Accent</wa-callout>
+        <wa-callout variant="danger" appearance="plain"><wa-icon slot="icon" name="circle-exclamation"></wa-icon>Plain</wa-callout>
+      </section>
+
+      <section data-shot="badge">
+        <h2>Badge</h2>
+        <div class="row">
+          <wa-badge>New</wa-badge>
+          <wa-badge variant="neutral">24</wa-badge>
+          <wa-badge variant="success">Fits</wa-badge>
+          <wa-badge variant="warning">Check</wa-badge>
+          <wa-badge variant="danger">Error</wa-badge>
+          <wa-badge pill>111</wa-badge>
+        </div>
+        <div class="row">
+          <wa-badge appearance="filled">Filled</wa-badge>
+          <wa-badge appearance="filled" variant="neutral">Filled</wa-badge>
+          <wa-badge appearance="filled-outlined" variant="success">Filled, outlined</wa-badge>
+          <wa-badge appearance="outlined" variant="warning">Outlined</wa-badge>
+          <wa-badge appearance="outlined" variant="danger">Outlined</wa-badge>
+        </div>
+      </section>
+
+      <section data-shot="dialog-button">
+        <h2>Dialog</h2>
+        <div class="row"><wa-button id="open-dialog">Open the dialog</wa-button></div>
+      </section>
+    </main>
+
+    <wa-dialog id="dialog" label="Add a medium">
+      <div class="fields">
+        <wa-input label="Medium name" value="Small bags" autofocus></wa-input>
+        <wa-number-input label="Labels per sheet" value="8" min="1"></wa-number-input>
+      </div>
+      <wa-button slot="footer" data-close>Cancel</wa-button>
+      <wa-button slot="footer" variant="brand" data-close>Add</wa-button>
+    </wa-dialog>
+  </body>
+</html>

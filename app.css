@@ -1,0 +1,18 @@
+/* Mollo Theme «app»: everything an app needs besides Web Awesome itself.
+   The layer order repeats the one of Web Awesome, so it does not matter which file loads first. */
+@layer wa-native, wa-base, wa-utilities, wa-color-palette, wa-color-variant, wa-theme, wa-theme-dimension, wa-theme-overrides;
+
+@import url('fonts/inter.css');
+@import url('themes/app.css');
+@import url('base/tokens.css');
+@import url('base/elements/form-control.css');
+@import url('base/elements/button.css');
+@import url('base/elements/radio-group.css');
+@import url('base/elements/radio.css');
+@import url('base/elements/switch.css');
+@import url('base/elements/input.css');
+@import url('base/elements/number-input.css');
+@import url('base/elements/textarea.css');
+@import url('base/elements/dialog.css');
+@import url('base/elements/callout.css');
+@import url('base/elements/badge.css');

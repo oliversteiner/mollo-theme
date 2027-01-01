@@ -1,0 +1,12 @@
+@layer wa-theme {
+  :is(.wa-theme-mollo-app, .wa-theme-mollo-web) wa-callout {
+    padding: 0.75em 1em;
+    line-height: 1.45;
+
+    @media (prefers-contrast: more) {
+      &:not([appearance='plain'], [appearance='accent']) {
+        border-color: var(--wa-color-on-quiet);
+      }
+    }
+  }
+}

@@ -1,0 +1,29 @@
+/* Shared by all fields */
+@layer wa-theme {
+  /* A label only for screen readers leaves no gap above the field */
+  :is(.wa-theme-mollo-app, .wa-theme-mollo-web)
+    :is(wa-input, wa-number-input, wa-textarea):has(> .wa-visually-hidden[slot='label'])::part(form-control-label) {
+    margin: 0;
+  }
+
+  /* Set for touch only, see tokens.css. The label and the hint keep their size. */
+  :is(.wa-theme-mollo-app, .wa-theme-mollo-web) {
+    & wa-input::part(input-wrapper),
+    & wa-number-input::part(number-input),
+    & wa-textarea::part(textarea-wrapper) {
+      font-size: var(--mollo-field-font-size, inherit);
+    }
+  }
+
+  /* Error state: Web Awesome has none of its own */
+  :is(.wa-theme-mollo-app, .wa-theme-mollo-web)
+    :is(wa-input, wa-number-input, wa-textarea, wa-radio-group, wa-switch):is(
+      :state(user-invalid),
+      [custom-error]:not([custom-error=''])
+    ) {
+    --wa-form-control-border-color: var(--mollo-danger);
+    --wa-form-control-hint-color: var(--mollo-danger);
+    --mollo-field-error: inset 0 0 0 1px var(--mollo-danger); /* with the border: 2px */
+    --mollo-field-error-width: 3px; /* where shadows are gone */
+  }
+}

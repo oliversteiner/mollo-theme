@@ -1,0 +1,48 @@
+{
+  "name": "mollo-theme",
+  "version": "0.1.0",
+  "description": "A calm, compact theme for Web Awesome: light and dark, two densities, one accent colour per app. Plain CSS.",
+  "license": "MIT",
+  "author": "Oliver Steiner",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/oliversteiner/mollo-theme.git"
+  },
+  "type": "module",
+  "files": [
+    "app.css",
+    "base",
+    "themes",
+    "fonts",
+    "CHANGELOG.md"
+  ],
+  "exports": {
+    "./app.css": "./app.css",
+    "./package.json": "./package.json"
+  },
+  "style": "./app.css",
+  "scripts": {
+    "dev": "vite",
+    "build:example": "vite build",
+    "test": "node scripts/test.mjs",
+    "test:versions": "node scripts/test-versions.mjs"
+  },
+  "peerDependencies": {
+    "@awesome.me/webawesome": ">=3.14.0"
+  },
+  "peerDependenciesMeta": {
+    "@awesome.me/webawesome": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@fortawesome/free-solid-svg-icons": "7.3.1",
+    "@playwright/test": "1.66.1",
+    "pixelmatch": "8.0.0",
+    "pngjs": "7.0.0",
+    "vite": "8.4.6",
+    "webawesome-3.14.0": "npm:@awesome.me/webawesome@3.14.0",
+    "webawesome-3.16.0": "npm:@awesome.me/webawesome@3.16.0"
+  }
+}

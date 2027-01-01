@@ -1,0 +1,23 @@
+/* Fields stay flat: depth means "this is a button". */
+@layer wa-theme {
+  :is(.wa-theme-mollo-app, .wa-theme-mollo-web) wa-textarea {
+    &::part(textarea-wrapper) {
+      box-shadow: var(--mollo-field-error, none);
+    }
+
+    &::part(textarea) {
+      line-height: var(--wa-line-height-normal);
+    }
+
+    @media (forced-colors: active) {
+      &::part(textarea-wrapper) {
+        border-width: var(--mollo-field-error-width, 1px);
+      }
+
+      /* Web Awesome keeps a transparent ring, which a contrast theme makes visible: every field would look focused */
+      &:not(:focus-within)::part(textarea-wrapper) {
+        outline: none;
+      }
+    }
+  }
+}

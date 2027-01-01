@@ -1,0 +1,40 @@
+/* Fields stay flat: depth means "this is a button". */
+@layer wa-theme {
+  :is(.wa-theme-mollo-app, .wa-theme-mollo-web) wa-number-input {
+    &::part(number-input) {
+      box-shadow: var(--mollo-field-error, none);
+    }
+
+    &::part(input) {
+      padding-inline: 2px;
+    }
+
+    /* The buttons react in the whole height of the field, not only where they are drawn */
+    &::part(stepper) {
+      position: relative;
+    }
+
+    &::part(stepper)::after {
+      content: '';
+      position: absolute;
+      inset: min(0px, calc((100% - var(--mollo-target)) / 2));
+    }
+
+    /* 3.14 leaves the placeholder to the browser */
+    &::part(input)::placeholder {
+      color: var(--wa-form-control-placeholder-color);
+      opacity: 1;
+    }
+
+    @media (forced-colors: active) {
+      &::part(number-input) {
+        border-width: var(--mollo-field-error-width, 1px);
+      }
+
+      /* Web Awesome keeps a transparent ring, which a contrast theme makes visible: every field would look focused */
+      &:not(:focus-within)::part(number-input) {
+        outline: none;
+      }
+    }
+  }
+}

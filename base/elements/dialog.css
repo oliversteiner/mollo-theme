@@ -1,0 +1,24 @@
+@layer wa-theme {
+  :is(.wa-theme-mollo-app, .wa-theme-mollo-web) wa-dialog {
+    --spacing: calc(var(--mollo-space) * 1.5);
+
+    /* The shadow alone does not separate a dark dialog from a dark page */
+    &::part(dialog) {
+      border: 1px solid var(--mollo-line);
+    }
+
+    &::part(title) {
+      font-size: var(--mollo-font-size-title);
+    }
+
+    &::part(footer) {
+      gap: calc(var(--mollo-space) / 2);
+    }
+
+    @media (forced-colors: active) {
+      &::part(dialog) {
+        border-width: 2px;
+      }
+    }
+  }
+}

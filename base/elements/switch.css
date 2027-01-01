@@ -1,0 +1,13 @@
+@layer wa-theme {
+  :is(.wa-theme-mollo-app, .wa-theme-mollo-web) wa-switch::part(switch) {
+    min-width: var(--mollo-target);
+    min-height: var(--mollo-target);
+  }
+
+  /* Web Awesome shows the thumb in a contrast theme only while the switch is on */
+  @media (forced-colors: active) {
+    :is(.wa-theme-mollo-app, .wa-theme-mollo-web) wa-switch::part(thumb) {
+      background-color: ButtonText;
+    }
+  }
+}

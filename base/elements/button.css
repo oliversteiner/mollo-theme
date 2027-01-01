@@ -1,0 +1,72 @@
+/* Buttons have depth: gradient and shadow, turned inwards while pressed. "plain" stays flat. */
+@layer wa-theme {
+  :is(.wa-theme-mollo-app, .wa-theme-mollo-web) wa-button {
+    /* A neutral button is a raised one, not a black one. Only on the button: badges and callouts keep their grey. */
+    --wa-color-neutral-fill-loud: var(--mollo-raised);
+    --wa-color-neutral-fill-normal: var(--mollo-raised);
+    --wa-color-neutral-on-loud: var(--mollo-text);
+
+    &:hover:not([disabled]) {
+      --wa-color-neutral-fill-loud: var(--mollo-hover);
+      --wa-color-neutral-fill-normal: var(--mollo-hover);
+    }
+
+    &::part(button) {
+      min-width: var(--mollo-target);
+    }
+
+    &:not([appearance='plain'])::part(button) {
+      background-image: var(--mollo-sheen);
+      box-shadow: var(--mollo-lift);
+    }
+
+    &[appearance='outlined']::part(button) {
+      background-color: var(--mollo-raised);
+    }
+
+    &[appearance='outlined']::part(button):hover {
+      background-color: var(--mollo-hover);
+    }
+
+    &[variant='neutral']:not([appearance='plain'])::part(button) {
+      border-color: var(--mollo-button-line);
+    }
+
+    /* The gradient follows the text: below light text it only darkens, below dark text it only lightens.
+       So the contrast of the text can only grow. */
+    &[appearance='accent']:not([variant='neutral'])::part(button) {
+      background-image: linear-gradient(
+        oklch(from var(--wa-color-on-loud) 1 0 0 / calc(var(--mollo-sheen-lighten) * clamp(0, (0.5 - l) * 1000, 1))),
+        transparent 55%,
+        oklch(from var(--wa-color-on-loud) 0 0 0 / calc(var(--mollo-sheen-darken) * clamp(0, (l - 0.5) * 1000, 1)))
+      );
+    }
+
+    /* Tinted buttons move towards the surface, away from their coloured text */
+    &:is([appearance='filled'], [appearance='filled-outlined']):not([variant='neutral']) {
+      --wa-color-mix-hover: var(--mollo-raised) 30%;
+      --wa-color-mix-active: var(--mollo-raised) 15%;
+    }
+
+    &:not([appearance='plain'], [loading])::part(button):active {
+      background-image: none;
+      box-shadow: var(--mollo-press);
+    }
+
+    @media (prefers-contrast: more) {
+      &:not([appearance='plain'], [variant='neutral'])::part(button) {
+        border-color: currentColor;
+      }
+    }
+
+    @media (forced-colors: active) {
+      &[appearance='accent']:not([variant='neutral'])::part(button) {
+        border-width: 2px;
+      }
+
+      &:not([appearance='plain'], [loading])::part(button):active {
+        border-color: Highlight;
+      }
+    }
+  }
+}

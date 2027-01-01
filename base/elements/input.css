@@ -1,0 +1,30 @@
+/* Fields stay flat: depth means "this is a button". */
+@layer wa-theme {
+  :is(.wa-theme-mollo-app, .wa-theme-mollo-web) wa-input {
+    &::part(input-wrapper) {
+      box-shadow: var(--mollo-field-error, none);
+    }
+
+    /* Web Awesome already makes these targets as high as the field; here they get their width.
+       Not when both are there: they would cover each other. */
+    &:not([password-toggle])::part(clear-button)::after,
+    &:not([with-clear])::part(password-toggle-button)::after {
+      inset-inline: min(0px, calc((100% - var(--mollo-target)) / 2));
+    }
+
+    &:is([type='number'], [type='date'], [type='time'], [type='datetime-local'], [type='tel'])::part(input) {
+      font-variant-numeric: tabular-nums;
+    }
+
+    @media (forced-colors: active) {
+      &::part(input-wrapper) {
+        border-width: var(--mollo-field-error-width, 1px);
+      }
+
+      /* Web Awesome keeps a transparent ring, which a contrast theme makes visible: every field would look focused */
+      &:not(:focus-within)::part(input-wrapper) {
+        outline: none;
+      }
+    }
+  }
+}

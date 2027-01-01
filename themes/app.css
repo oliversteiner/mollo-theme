@@ -1,0 +1,132 @@
+/* Theme «app»: values only. What they do is in base/. */
+@layer wa-theme {
+  /* #region Measures: Normal. Sizes are in rem, so they follow the font size set in the browser. */
+  :root.wa-theme-mollo-app {
+    --mollo-accent: #1d4ed8;
+
+    --mollo-font-body: 'Inter Variable', system-ui, sans-serif;
+    --mollo-font-heading: var(--mollo-font-body);
+
+    --mollo-font-size: 0.875rem; /* 14px */
+    --mollo-font-size-small: 0.78125rem; /* 12.5px */
+    --mollo-font-size-large: 1rem; /* 16px */
+    --mollo-font-size-title: 1.1875rem; /* 19px */
+    --mollo-control-ratio: calc(36em / 14); /* 36px at 14px; in em, so other sizes of an element scale along */
+    --mollo-row-size: 2.75rem; /* 44px */
+    --mollo-media-row-size: 3.5rem; /* 56px */
+    --mollo-radius: 0.5rem; /* 8px */
+    --mollo-radius-panel: 0.75rem; /* 12px */
+    --mollo-space: 1rem; /* 16px */
+    --mollo-space-group: 1.375rem; /* 22px */
+
+    /* Groups of settings: cards */
+    --mollo-group-fill: var(--mollo-surface);
+    --mollo-group-line-width: 1px;
+    --mollo-group-padding: 0.875rem; /* 14px */
+  }
+  /* #endregion */
+
+  /* #region Measures: Compact */
+  :root.wa-theme-mollo-app.mollo-compact {
+    --mollo-font-size: 0.8125rem; /* 13px */
+    --mollo-font-size-small: 0.75rem; /* 12px */
+    --mollo-font-size-large: 0.9375rem; /* 15px */
+    --mollo-font-size-title: 1.09375rem; /* 17.5px */
+    --mollo-control-ratio: calc(28em / 13); /* 28px at 13px */
+    --mollo-row-size: 2.25rem; /* 36px */
+    --mollo-media-row-size: 2.375rem; /* 38px */
+    --mollo-radius: 0.3125rem; /* 5px */
+    --mollo-radius-panel: 0.375rem; /* 6px */
+    --mollo-space: 0.75rem; /* 12px */
+    --mollo-space-group: 0.875rem; /* 14px */
+
+    /* Groups of settings: lines */
+    --mollo-group-fill: transparent;
+    --mollo-group-line-width: 0px;
+    --mollo-group-padding: 0px;
+  }
+  /* #endregion */
+
+  /* #region Light */
+  :root.wa-theme-mollo-app,
+  :root.wa-theme-mollo-app .wa-light,
+  :root.wa-theme-mollo-app.wa-dark .wa-invert,
+  :root.wa-theme-mollo-app .wa-dark .wa-invert {
+    --mollo-page: #eef0f3;
+    --mollo-surface: #ffffff;
+    --mollo-raised: #ffffff; /* dialogs, fields, buttons */
+    --mollo-hover: #e8edf3;
+    --mollo-text: #16191d;
+    --mollo-quiet: #525a64;
+    --mollo-line: #d8dde3;
+    --mollo-strong: #7c8691;
+
+    --mollo-success: #1b6537;
+    --mollo-warning: #814b00;
+    --mollo-danger: #b0241c;
+
+    /* Lightness and share of the chroma taken from the accent; "l" is the lightness of the accent itself.
+       The main button keeps light accents and darkens mid tones to 0.55; the text on it turns black or white. */
+    --mollo-accent-text-l: 0.46;
+    --mollo-accent-text-c: 1;
+    --mollo-accent-line-l: 0.57;
+    --mollo-accent-line-c: 1;
+    --mollo-accent-fill-l: min(l, 0.66, 0.55 + clamp(0, (l - 0.65) * 1000, 1));
+    --mollo-accent-fill-c: 1;
+    --mollo-on-accent-l: clamp(0.12, (0.65 - l) * 1000, 1);
+    --mollo-hover-amount: 14%;
+    --mollo-press-amount: 24%;
+
+    /* Depth: gradient and shadow of buttons, the shadow of what is pressed */
+    --mollo-sheen: linear-gradient(rgb(255 255 255 / 0.07), transparent 40%, rgb(10 20 40 / 0.075));
+    --mollo-sheen-lighten: 0.34;
+    --mollo-sheen-darken: 0.24;
+    --mollo-lift: 0 1px 2px rgb(10 20 40 / 0.16), inset 0 1px 0 rgb(255 255 255 / 0.28);
+    --mollo-press: inset 0 1px 3px rgb(10 20 40 / 0.28);
+    --mollo-shadow-dialog: 0 0.75rem 2.5rem rgb(10 20 40 / 0.24);
+    --mollo-backdrop: rgb(10 20 40 / 0.36);
+
+    --mollo-button-line: color-mix(in oklab, var(--mollo-strong) 55%, var(--mollo-line));
+    --mollo-chosen-fill: color-mix(in oklab, var(--mollo-accent-line) 17%, var(--mollo-raised));
+    --mollo-chosen-text: var(--mollo-accent-text);
+  }
+  /* #endregion */
+
+  /* #region Dark */
+  :root.wa-theme-mollo-app.wa-dark,
+  :root.wa-theme-mollo-app .wa-dark,
+  :root.wa-theme-mollo-app .wa-invert {
+    --mollo-page: #0f1113;
+    --mollo-surface: #17191c;
+    --mollo-raised: #202327;
+    --mollo-hover: #262a2f;
+    --mollo-text: #e6e9ed;
+    --mollo-quiet: #a0a9b4;
+    --mollo-line: #33383e;
+    --mollo-strong: #78828e;
+
+    --mollo-success: #7ecb97;
+    --mollo-warning: #e6b264;
+    --mollo-danger: #ff998e;
+
+    --mollo-accent-text-l: 0.78;
+    --mollo-accent-text-c: 0.8;
+    --mollo-accent-line-l: 0.68;
+    --mollo-accent-line-c: 0.9;
+    --mollo-accent-fill-l: 0.74;
+    --mollo-accent-fill-c: 0.85;
+    --mollo-on-accent-l: 0.18;
+    --mollo-hover-amount: 30%;
+    --mollo-press-amount: 40%;
+
+    --mollo-sheen: linear-gradient(rgb(255 255 255 / 0.1), transparent 60%, rgb(0 0 0 / 0.12));
+    --mollo-lift: 0 1px 2px rgb(0 0 0 / 0.5), inset 0 1px 0 rgb(255 255 255 / 0.1);
+    --mollo-press: inset 0 1px 3px rgb(0 0 0 / 0.5);
+    --mollo-shadow-dialog: 0 0.75rem 2.5rem rgb(0 0 0 / 0.6);
+    --mollo-backdrop: rgb(0 0 0 / 0.6);
+
+    --mollo-chosen-fill: color-mix(in oklab, var(--mollo-accent-line) 68%, var(--mollo-page));
+    --mollo-chosen-text: color-mix(in oklab, var(--mollo-accent-text) 15%, white);
+  }
+  /* #endregion */
+}

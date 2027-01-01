@@ -1,0 +1,215 @@
+/* Shared by all Mollo themes: turns the values of a theme into the variables of Web Awesome.
+   Import it after the theme: "more contrast" at the end overrides values of the theme. */
+@layer wa-theme {
+  /* #region Accent. Without relative colours an app stays readable, in black and white. */
+  :root:is(.wa-theme-mollo-app, .wa-theme-mollo-web),
+  :root:is(.wa-theme-mollo-app, .wa-theme-mollo-web) :is(.wa-light, .wa-dark, .wa-invert) {
+    --mollo-accent-text: var(--mollo-text);
+    --mollo-accent-line: var(--mollo-text);
+    --mollo-accent-fill: var(--mollo-text);
+    --mollo-on-accent: var(--mollo-surface);
+    --wa-color-mix-hover: var(--mollo-strong) 12%;
+    --wa-color-mix-active: var(--mollo-strong) 20%;
+  }
+
+  /* Chrome 119 to 121 know relative colours but count "l" up to 100; asking for :state() (125) leaves them out. */
+  @supports (color: oklch(from red calc(l * 0.5) calc(c * 0.5) h)) and selector(:state(checked)) {
+    :root:is(.wa-theme-mollo-app, .wa-theme-mollo-web),
+    :root:is(.wa-theme-mollo-app, .wa-theme-mollo-web) :is(.wa-light, .wa-dark, .wa-invert) {
+      --mollo-accent-text: oklch(from var(--mollo-accent) var(--mollo-accent-text-l) calc(c * var(--mollo-accent-text-c)) h);
+      --mollo-accent-line: oklch(from var(--mollo-accent) var(--mollo-accent-line-l) calc(c * var(--mollo-accent-line-c)) h);
+      --mollo-accent-fill: oklch(from var(--mollo-accent) var(--mollo-accent-fill-l) calc(c * var(--mollo-accent-fill-c)) h);
+      --mollo-on-accent: oklch(from var(--mollo-accent) var(--mollo-on-accent-l) 0 h);
+      /* Away from the colour of the text, so the contrast of a button only grows */
+      --wa-color-mix-hover: oklch(from currentColor calc(1 - l) 0 h) var(--mollo-hover-amount);
+      --wa-color-mix-active: oklch(from currentColor calc(1 - l) 0 h) var(--mollo-press-amount);
+    }
+  }
+
+  @supports not ((color: oklch(from red calc(l * 0.5) calc(c * 0.5) h)) and selector(:state(checked))) {
+    :root:is(.wa-theme-mollo-app, .wa-theme-mollo-web):is([class]):is([class]),
+    :root:is(.wa-theme-mollo-app, .wa-theme-mollo-web):is([class]):is([class]) :is(.wa-light, .wa-dark, .wa-invert) {
+      --mollo-chosen-fill: var(--mollo-text);
+      --mollo-chosen-text: var(--mollo-surface);
+    }
+  }
+  /* #endregion */
+
+  :root:is(.wa-theme-mollo-app, .wa-theme-mollo-web),
+  :root:is(.wa-theme-mollo-app, .wa-theme-mollo-web) :is(.wa-light, .wa-dark, .wa-invert) {
+    /* #region For the layout of an app */
+    --mollo-control-height: max(var(--mollo-target), round(var(--mollo-control-ratio), 1px));
+    --mollo-row-height: max(var(--mollo-target), var(--mollo-row-size));
+    --mollo-media-row-height: max(var(--mollo-target), var(--mollo-media-row-size));
+
+    /* Gentle selection in lists and navigation: tinted, with a bar on the left. See README. */
+    --mollo-selected-fill: color-mix(in oklab, var(--mollo-accent-line) 16%, var(--mollo-raised));
+    --mollo-selected-text: var(--mollo-text);
+    --mollo-selected-icon: var(--mollo-accent-text);
+    --mollo-mark-width: 3px;
+    --mollo-mark: transparent;
+    --mollo-mark-selected: var(--mollo-accent-line);
+
+    /* Codes and serial numbers: digits of one width, slashed zero, distinct 1, l and I */
+    --mollo-code-features: 'tnum', 'zero', 'ss02';
+    /* #endregion */
+
+    /* #region Type */
+    font-family: var(--wa-font-family-body);
+    --wa-font-family-body: var(--mollo-font-body);
+    --wa-font-family-heading: var(--mollo-font-heading);
+    --wa-font-size-2xs: var(--mollo-font-size-small);
+    --wa-font-size-xs: var(--mollo-font-size-small);
+    --wa-font-size-s: var(--mollo-font-size-small);
+    --wa-font-size-m: var(--mollo-font-size);
+    --wa-font-size-l: var(--mollo-font-size-large);
+    --wa-font-weight-semibold: 550;
+    --wa-font-weight-bold: 650;
+    --wa-line-height-normal: 1.5;
+    /* #endregion */
+
+    /* #region Surfaces and text */
+    color: var(--wa-color-text-normal);
+    --wa-color-surface-lowered: var(--mollo-page);
+    --wa-color-surface-default: var(--mollo-surface);
+    --wa-color-surface-raised: var(--mollo-raised);
+    --wa-color-surface-border: var(--mollo-line);
+    --wa-color-text-normal: var(--mollo-text);
+    --wa-color-text-quiet: var(--mollo-quiet);
+    --wa-color-text-link: var(--mollo-accent-text);
+    --wa-color-overlay-modal: var(--mollo-backdrop);
+    --wa-shadow-l: var(--mollo-shadow-dialog);
+    --wa-border-radius-m: var(--mollo-radius);
+    --wa-border-radius-l: var(--mollo-radius-panel);
+    /* #endregion */
+
+    /* #region Focus */
+    --mollo-focus: var(--mollo-accent-text);
+    --wa-color-focus: var(--mollo-focus);
+    --wa-focus-ring-width: 2px;
+    --wa-focus-ring-offset: 1px;
+    /* #endregion */
+
+    /* #region Meanings: each from one colour */
+    --wa-color-brand-fill-quiet: color-mix(in oklab, var(--mollo-accent-text) 9%, var(--mollo-raised));
+    --wa-color-brand-fill-normal: color-mix(in oklab, var(--mollo-accent-text) 16%, var(--mollo-raised));
+    --wa-color-brand-fill-loud: var(--mollo-accent-fill);
+    --wa-color-brand-border-quiet: color-mix(in oklab, var(--mollo-accent-text) 35%, var(--mollo-raised));
+    --wa-color-brand-border-normal: color-mix(in oklab, var(--mollo-accent-text) 55%, var(--mollo-raised));
+    --wa-color-brand-border-loud: var(--mollo-accent-text);
+    --wa-color-brand-on-quiet: var(--mollo-accent-text);
+    --wa-color-brand-on-normal: var(--mollo-accent-text);
+    --wa-color-brand-on-loud: var(--mollo-on-accent);
+
+    --wa-color-success-fill-quiet: color-mix(in oklab, var(--mollo-success) 9%, var(--mollo-raised));
+    --wa-color-success-fill-normal: color-mix(in oklab, var(--mollo-success) 16%, var(--mollo-raised));
+    --wa-color-success-fill-loud: var(--mollo-success);
+    --wa-color-success-border-quiet: color-mix(in oklab, var(--mollo-success) 35%, var(--mollo-raised));
+    --wa-color-success-border-normal: color-mix(in oklab, var(--mollo-success) 55%, var(--mollo-raised));
+    --wa-color-success-border-loud: var(--mollo-success);
+    --wa-color-success-on-quiet: var(--mollo-success);
+    --wa-color-success-on-normal: var(--mollo-success);
+    --wa-color-success-on-loud: var(--mollo-surface);
+
+    --wa-color-warning-fill-quiet: color-mix(in oklab, var(--mollo-warning) 9%, var(--mollo-raised));
+    --wa-color-warning-fill-normal: color-mix(in oklab, var(--mollo-warning) 16%, var(--mollo-raised));
+    --wa-color-warning-fill-loud: var(--mollo-warning);
+    --wa-color-warning-border-quiet: color-mix(in oklab, var(--mollo-warning) 35%, var(--mollo-raised));
+    --wa-color-warning-border-normal: color-mix(in oklab, var(--mollo-warning) 55%, var(--mollo-raised));
+    --wa-color-warning-border-loud: var(--mollo-warning);
+    --wa-color-warning-on-quiet: var(--mollo-warning);
+    --wa-color-warning-on-normal: var(--mollo-warning);
+    --wa-color-warning-on-loud: var(--mollo-surface);
+
+    --wa-color-danger-fill-quiet: color-mix(in oklab, var(--mollo-danger) 9%, var(--mollo-raised));
+    --wa-color-danger-fill-normal: color-mix(in oklab, var(--mollo-danger) 16%, var(--mollo-raised));
+    --wa-color-danger-fill-loud: var(--mollo-danger);
+    --wa-color-danger-border-quiet: color-mix(in oklab, var(--mollo-danger) 35%, var(--mollo-raised));
+    --wa-color-danger-border-normal: color-mix(in oklab, var(--mollo-danger) 55%, var(--mollo-raised));
+    --wa-color-danger-border-loud: var(--mollo-danger);
+    --wa-color-danger-on-quiet: var(--mollo-danger);
+    --wa-color-danger-on-normal: var(--mollo-danger);
+    --wa-color-danger-on-loud: var(--mollo-surface);
+
+    --wa-color-neutral-fill-quiet: color-mix(in oklab, var(--mollo-quiet) 9%, var(--mollo-raised));
+    --wa-color-neutral-fill-normal: color-mix(in oklab, var(--mollo-quiet) 16%, var(--mollo-raised));
+    --wa-color-neutral-fill-loud: var(--mollo-quiet);
+    --wa-color-neutral-border-quiet: color-mix(in oklab, var(--mollo-quiet) 35%, var(--mollo-raised));
+    --wa-color-neutral-border-normal: color-mix(in oklab, var(--mollo-quiet) 55%, var(--mollo-raised));
+    --wa-color-neutral-border-loud: var(--mollo-quiet);
+    --wa-color-neutral-on-quiet: var(--mollo-text);
+    --wa-color-neutral-on-normal: var(--mollo-text);
+    --wa-color-neutral-on-loud: var(--mollo-surface);
+    /* #endregion */
+
+    /* #region Form controls */
+    --wa-form-control-height: var(--mollo-control-height);
+    /* 1.2 cuts off the descenders of Inter in a text field */
+    --wa-form-control-value-line-height: 1.4;
+    --wa-form-control-padding-block: calc((var(--mollo-control-height) - 1.4em - 2px) / 2);
+    --wa-form-control-padding-inline: 0.7em;
+    --wa-form-control-border-radius: var(--mollo-radius);
+    --wa-form-control-background-color: var(--mollo-raised);
+    --wa-form-control-border-color: var(--mollo-strong);
+    --wa-form-control-placeholder-color: var(--mollo-quiet);
+    --wa-form-control-hint-line-height: 1.4;
+    /* The line tone, not the fill of the main button: light accents would fall below 3:1 on the page */
+    --wa-form-control-activated-color: var(--mollo-accent-line);
+    /* Pressing shows in the shadow, not in the size */
+    --wa-button-transform-active: none;
+    /* #endregion */
+  }
+
+  /* #region Smallest size of a target: larger on narrow pages and where the finger is the main pointer */
+  :root:is(.wa-theme-mollo-app, .wa-theme-mollo-web) {
+    --mollo-target: 1.5rem; /* 24px, WCAG 2.5.8 */
+
+    @media (width < 44rem), (pointer: coarse) {
+      --mollo-target: max(2.75rem, 44px);
+    }
+
+    /* Safari on iPad and iPhone zooms into the page when the type of a field is smaller than 16px */
+    @media (pointer: coarse) {
+      --mollo-field-font-size: max(1em, 16px);
+    }
+  }
+  /* #endregion */
+
+  /* #region Preferences of the person. The class is doubled to win over the values of a theme. */
+  @media (prefers-contrast: more) {
+    :root:is(.wa-theme-mollo-app, .wa-theme-mollo-web):is([class]):is([class]),
+    :root:is(.wa-theme-mollo-app, .wa-theme-mollo-web):is([class]):is([class]) :is(.wa-light, .wa-dark, .wa-invert) {
+      --mollo-line: var(--mollo-strong);
+      --mollo-quiet: color-mix(in oklab, var(--mollo-text) 82%, var(--mollo-page));
+      --mollo-button-line: var(--mollo-strong);
+      --mollo-focus: var(--mollo-text);
+      --wa-focus-ring-width: 3px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :root:is(.wa-theme-mollo-app, .wa-theme-mollo-web):is([class]),
+    :root:is(.wa-theme-mollo-app, .wa-theme-mollo-web):is([class]) :is(.wa-light, .wa-dark, .wa-invert) {
+      /* Not zero: elements wait for the end of an animation */
+      --wa-transition-slow: 1ms;
+      --wa-transition-normal: 1ms;
+      --wa-transition-fast: 1ms;
+    }
+  }
+
+  @media (forced-colors: active) {
+    :root:is(.wa-theme-mollo-app, .wa-theme-mollo-web):is([class]),
+    :root:is(.wa-theme-mollo-app, .wa-theme-mollo-web):is([class]) :is(.wa-light, .wa-dark, .wa-invert) {
+      --mollo-mark: Canvas;
+      --mollo-mark-selected: Highlight;
+      --mollo-mark-width: 4px;
+      --mollo-group-line-width: 1px;
+      --wa-focus-ring-width: 3px;
+    }
+  }
+  /* #endregion */
+
+  :is(.wa-theme-mollo-app, .wa-theme-mollo-web) .mollo-code {
+    font-feature-settings: var(--mollo-code-features);
+  }
+}

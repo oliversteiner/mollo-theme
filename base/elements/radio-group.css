@@ -1,0 +1,29 @@
+/* Radios as buttons: one raised button in parts. The parts themselves are in radio.css. */
+@layer wa-theme {
+  :is(.wa-theme-mollo-app, .wa-theme-mollo-web) wa-radio-group {
+    /* 100% lets the parts share the whole width */
+    --mollo-segments-width: fit-content;
+
+    &:has(> wa-radio[appearance='button'])::part(form-control-input) {
+      width: var(--mollo-segments-width);
+      max-width: 100%;
+      overflow: hidden;
+      background: var(--mollo-sheen), var(--mollo-raised);
+      border-radius: var(--mollo-radius);
+      box-shadow:
+        var(--mollo-lift),
+        0 0 0 1px var(--mollo-line);
+    }
+
+    /* Safari does not stretch the parts of a stacked group that may wrap */
+    &:not([orientation='horizontal']):has(> wa-radio[appearance='button'])::part(form-control-input) {
+      flex-wrap: nowrap;
+    }
+
+    @media (forced-colors: active) {
+      &:has(> wa-radio[appearance='button'])::part(form-control-input) {
+        border: 1px solid ButtonText;
+      }
+    }
+  }
+}

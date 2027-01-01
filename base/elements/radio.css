@@ -1,0 +1,89 @@
+@layer wa-theme {
+  :is(.wa-theme-mollo-app, .wa-theme-mollo-web) wa-radio {
+    /* The target grows with the padding, so a label of several lines still starts beside its circle */
+    &:not([appearance='button']) {
+      margin-block: 0;
+      min-width: var(--mollo-target);
+      min-height: var(--mollo-target);
+      padding-block: calc((var(--mollo-target) - var(--wa-form-control-toggle-size)) / 2);
+    }
+
+    /* A part of a raised group; the chosen one is pressed in */
+    &[appearance='button'] {
+      flex: 1 0 auto;
+      justify-content: center;
+      min-width: var(--mollo-target);
+      min-height: var(--mollo-control-height);
+      margin: 0;
+      padding-inline: 0.8em;
+      white-space: nowrap;
+      background: none;
+      border: 0;
+      border-radius: 0;
+
+      & + wa-radio {
+        box-shadow: inset 1px 0 0 var(--mollo-line);
+      }
+
+      &:hover:not(:state(checked), :state(disabled)) {
+        background: color-mix(in oklab, var(--mollo-text) 6%, transparent);
+      }
+
+      &:active:not(:state(checked), :state(disabled)) {
+        box-shadow: var(--mollo-press);
+      }
+
+      &:state(checked) {
+        color: var(--mollo-chosen-text);
+        font-weight: 600;
+        background: var(--mollo-chosen-fill);
+        box-shadow: var(--mollo-press);
+      }
+
+      /* Inside, because the group cuts off what stands out */
+      &:focus-visible {
+        outline-offset: -3px;
+      }
+
+      &:state(checked):focus-visible {
+        outline-color: var(--mollo-chosen-text);
+      }
+    }
+
+    &[appearance='button']:dir(rtl) + wa-radio:not(:state(checked)) {
+      box-shadow: inset -1px 0 0 var(--mollo-line);
+    }
+
+    @media (prefers-contrast: more) {
+      &[appearance='button']:state(checked) {
+        box-shadow: inset 0 0 0 2px var(--mollo-chosen-text);
+      }
+
+      &[appearance='button']:state(checked):focus-visible {
+        outline-offset: -6px;
+      }
+    }
+
+    @media (forced-colors: active) {
+      &[appearance='button'] {
+        border: 3px solid ButtonFace;
+      }
+
+      &[appearance='button']:state(checked) {
+        border-color: Highlight;
+      }
+
+      &[appearance='button']:focus-visible {
+        outline-offset: -7px;
+      }
+    }
+  }
+
+  /* Stacked parts: the line lies between them, not beside them */
+  :is(.wa-theme-mollo-app, .wa-theme-mollo-web)
+    wa-radio-group:not([orientation='horizontal'])
+    > wa-radio[appearance='button']
+    + wa-radio:not(:state(checked)) {
+    box-shadow: inset 0 1px 0 var(--mollo-line);
+  }
+}

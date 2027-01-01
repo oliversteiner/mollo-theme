@@ -1,0 +1,186 @@
+/* Layout of this page only. An app does the same: it never restyles an element of Web Awesome. */
+body {
+  margin: 0;
+  background: var(--mollo-page);
+}
+
+.bar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--mollo-space);
+  align-items: end;
+  padding: calc(var(--mollo-space) * 0.75) calc(var(--mollo-space) * 1.5);
+  background: var(--mollo-surface);
+  border-block-end: 1px solid var(--mollo-line);
+}
+
+.bar .name {
+  margin-inline-end: auto;
+}
+
+@media (width < 44rem) {
+  .bar {
+    position: static;
+  }
+
+  .bar .name {
+    flex-basis: 100%;
+  }
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+h1 {
+  font-size: var(--mollo-font-size-title);
+}
+
+h2 {
+  font-size: var(--mollo-font-size-title);
+}
+
+h3 {
+  font-size: var(--mollo-font-size);
+  color: var(--mollo-quiet);
+  font-weight: 550;
+}
+
+small,
+.note {
+  color: var(--mollo-quiet);
+  font-size: var(--mollo-font-size-small);
+}
+
+main {
+  display: grid;
+  gap: calc(var(--mollo-space) * 2);
+  max-width: 68rem;
+  margin-inline: auto;
+  padding: calc(var(--mollo-space) * 1.5);
+}
+
+section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--mollo-space);
+  padding: calc(var(--mollo-space) * 1.5);
+  background: var(--mollo-surface);
+  border: 1px solid var(--mollo-line);
+  border-radius: var(--mollo-radius-panel);
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--mollo-space);
+  align-items: start;
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(15rem, 100%), 1fr));
+  gap: var(--mollo-space-group) var(--mollo-space);
+  align-items: start;
+}
+
+/* In use: list, settings */
+.panes {
+  display: grid;
+  grid-template-columns: minmax(0, 16rem) minmax(0, 24rem);
+  gap: calc(var(--mollo-space) * 2);
+  padding: var(--mollo-space);
+  background: var(--mollo-page);
+  border-radius: var(--mollo-radius-panel);
+}
+
+@media (width < 44rem) {
+  .panes {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.list button {
+  display: flex;
+  gap: 0.75em;
+  align-items: center;
+  justify-content: start;
+  width: 100%;
+  height: auto;
+  min-height: var(--mollo-row-height);
+  padding: 0 0.75em;
+  color: var(--mollo-text);
+  font: inherit;
+  text-align: start;
+  background: none;
+  border: 0;
+  border-inline-start: var(--mollo-mark-width) solid var(--mollo-mark);
+  border-radius: 0 var(--mollo-radius) var(--mollo-radius) 0;
+  cursor: pointer;
+}
+
+.list wa-icon {
+  color: var(--mollo-quiet);
+}
+
+.list button:hover:not([aria-pressed='true']) {
+  background: var(--mollo-hover);
+}
+
+.list [aria-pressed='true'] {
+  color: var(--mollo-selected-text);
+  font-weight: 600;
+  background: var(--mollo-selected-fill);
+  border-inline-start-color: var(--mollo-mark-selected);
+}
+
+.list [aria-pressed='true'] wa-icon {
+  color: var(--mollo-selected-icon);
+}
+
+.groups {
+  display: grid;
+  gap: var(--mollo-space-group);
+  align-content: start;
+}
+
+.group {
+  margin-block-start: calc(var(--mollo-space) / 2);
+  padding-inline: var(--mollo-group-padding);
+  background: var(--mollo-group-fill);
+  border: var(--mollo-group-line-width) solid var(--mollo-line);
+  border-radius: var(--mollo-radius-panel);
+}
+
+.setting {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--mollo-space);
+  align-items: center;
+  justify-content: space-between;
+  box-sizing: border-box;
+  min-height: var(--mollo-row-height);
+  padding-block: 0.1875rem; /* controls for touch are as high as a row */
+}
+
+.setting + .setting {
+  border-block-start: 1px solid var(--mollo-line);
+}
+
+.setting wa-input,
+.setting wa-number-input {
+  flex: none;
+  width: max(12.6em, 7.2rem + 2 * var(--mollo-target)); /* room for the value beside two buttons for touch */
+}

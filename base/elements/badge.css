@@ -1,0 +1,20 @@
+@layer wa-theme {
+  :is(.wa-theme-mollo-app, .wa-theme-mollo-web) wa-badge {
+    padding: 0.25em 0.55em;
+    font-size: var(--mollo-font-size-small);
+    font-variant-numeric: tabular-nums;
+
+    @media (prefers-contrast: more) {
+      &:not([appearance='accent']) {
+        border-color: currentColor;
+      }
+    }
+  }
+
+  /* A button makes its neutral colours those of a raised surface; a badge inside keeps its grey */
+  :is(.wa-theme-mollo-app, .wa-theme-mollo-web) wa-button wa-badge {
+    --wa-color-neutral-fill-loud: var(--mollo-quiet);
+    --wa-color-neutral-fill-normal: color-mix(in oklab, var(--mollo-quiet) 16%, var(--mollo-raised));
+    --wa-color-neutral-on-loud: var(--mollo-surface);
+  }
+}
