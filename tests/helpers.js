@@ -21,6 +21,18 @@ export const test = base.extend({
   }
 })
 
+/**
+ * For pictures in WebKit: every test gets a browser of its own. A browser that has taken pictures before draws the
+ * corners of some shadows slightly differently, and which tests share a browser changes from run to run.
+ */
+export const testInNewBrowser = test.extend({
+  context: async ({ browser }, use, { project }) => {
+    const own = await browser.browserType().launch()
+    await use(await own.newContext(project.use))
+    await own.close()
+  }
+})
+
 export async function open(page, { density = 'normal', mode = 'light', accent = accents.blue } = {}) {
   await page.goto(`/?${new URLSearchParams({ density, mode, accent })}`)
   await page.waitForSelector('html[data-ready]')

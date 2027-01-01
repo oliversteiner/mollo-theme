@@ -1,4 +1,4 @@
-import { densities, expect, modes, open, shots, test } from './helpers.js'
+import { densities, expect, modes, open, shots, test, testInNewBrowser } from './helpers.js'
 
 /** Every control with the size in which it reacts, shadow roots included. */
 const targets = page => page.evaluate(() => {
@@ -84,7 +84,7 @@ for (const density of densities) {
   })
 
   for (const mode of modes) {
-    test(`pictures, ${density}, ${mode}`, async ({ page }, { project }) => {
+    testInNewBrowser(`pictures, ${density}, ${mode}`, async ({ page }, { project }) => {
       await open(page, { density, mode })
       const name = `${shots}/${project.name.replace('-', '/')}-${density}-${mode}`
       await page.screenshot({ animations: 'disabled', fullPage: true, scale: 'css', path: `${name}.png` })
